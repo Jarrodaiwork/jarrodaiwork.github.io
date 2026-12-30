@@ -98,7 +98,7 @@ if(recipe){
 const sampler=$('.sampler');
 if(sampler){
  const looks=$$('.look',sampler),tabs=el('div',{className:'tabs'});tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Choose a sample');sampler.classList.add('on');
- const show=k=>{looks.forEach((x,i)=>x.hidden=i!==k);[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};let now=0;
+ const show=k=>{looks.forEach((x,i)=>{x.hidden=i!==k;if(i!==k)$('video',x)?.pause()});[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};let now=0;
  looks.forEach((x,i)=>{const b=el('button',{type:'button',textContent:x.dataset.tab});b.setAttribute('aria-controls',x.id);b.onclick=()=>show(now=i);tabs.append(b)});$('.head',sampler).append(tabs);
  const steady=()=>{sampler.style.minHeight='';let h=0;looks.forEach((x,i)=>{show(i);h=Math.max(h,sampler.offsetHeight)});show(now);sampler.style.minHeight=h+'px'};
  show(0);let wide=0;const fit=()=>{if(sampler.clientWidth!==wide){wide=sampler.clientWidth;steady()}};document.fonts.ready.then(()=>{wide=0;fit()});addEventListener('resize',fit);
