@@ -111,7 +111,7 @@ if(hours){
 // Pick a job and the message writes itself
 const box=$('#message');let edited=false,pick='';
 const links=()=>{const body=encodeURIComponent(box.value);$('#send').href=`mailto:jarrodsingh@xtra.co.nz?subject=${encodeURIComponent('Free 30-minute chat')}&body=${body}`;$('#text').href=`sms:+64278199056?&body=${body}`};
-function write(){if(!box)return;if(!edited)box.value=`Hi Jarrod,\n\n${pick||"I'd like some help with my contracts and billing."}${told?` Admin takes me about ${$('#hours-now').textContent}.`:''} Could we set up a free chat?\n\nThanks`;links()}
+function write(){if(!box)return;if(!edited)box.value=`Hi Jarrod,\n\n${pick||"I'd like some help with my billing and contracts."}${told?` Admin takes me about ${$('#hours-now').textContent}.`:''} Could we set up a free chat?\n\nThanks`;links()}
 if(box){
  $('.builder').hidden=false;const chips=$$('.builder .chips button'),note=$('#copied-note');
  chips.forEach(b=>b.onclick=()=>{const off=b.getAttribute('aria-pressed')==='true';chips.forEach(x=>x.setAttribute('aria-pressed',x===b&&!off));pick=off?'':b.dataset.say;
