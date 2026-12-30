@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9e4246">
-<script src="play.js?v=9e4246" defer></script>
+<link rel="stylesheet" href="style.css?v=1f8daf">
+<script src="play.js?v=1f8daf" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -17,12 +17,27 @@
  <nav><a href="how-i-help.html">How I help</a><a href="index.html#jobs">Admin</a><a href="index.html#make">Design and video</a><a href="index.html#cost">Prices</a><a class="keep" aria-current="page" href="agents.html">AI agents</a><a class="keep" href="no-rush.html">New to AI?</a><a href="index.html#me">About</a><a class="btn" href="#contact">Contact</a></nav></div></header>
 <main id="main">
 <section class="band lead dusk"><div class="in">
- <h1>AI agents for small businesses</h1>
- <p class="intro">An agent is AI that does a few steps of a job for you. You give it the messy bits, it does the slow part, and you check what comes back. I'll set one up with you and teach you to run it.</p>
+ <h1>AI agents that read between your systems</h1>
+ <p class="intro">An agent is AI that does a few steps of a job for you. The most useful ones read two or three of your systems at once and tell you what doesn't add up. Here's how they're made.</p>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+ <h2>How to build one</h2>
+ <p class="intro">These are the steps I follow. The example is a cleaning business that wants its billing checked, the same one as in <a href="index.html#what">the sample check</a>.</p>
+ <ol class="build">
+  <li><h3>Pick one question</h3><p>Write down what you'd check every month if you had the time.</p><p class="ex"><b>For example:</b> Did everyone we cleaned for in November get billed the right amount?</p></li>
+  <li><h3>List where the answer lives</h3><p>Each system holds one piece. Decide which one you trust for what.</p><p class="ex"><b>For example:</b> Prices come from the customer list, visits from the booking app, and amounts from the invoices.</p></li>
+  <li><h3>Let it read them</h3><p>Many apps have a ready-made connection to AI. Some have an API, which is a way for one program to ask another for information. If yours has neither, export a spreadsheet. Let it look, and not change anything.</p><p class="ex"><b>For example:</b> The invoices connect directly. The booking app gets exported once a month.</p></li>
+  <li><h3>Match the names</h3><p>The same customer is often spelled three ways. Match on something that never changes, like a customer number or an email address.</p><p class="ex"><b>For example:</b> Kowhai Apts, Kowhai Apartments and KOWHAI APARTMENTS LTD are all customer 1042.</p></li>
+  <li><h3>Write down the rules</h3><p>Say what counts as a problem, and which odd cases are fine. This is the part only you know.</p><p class="ex"><b>For example:</b> Rata Motel keeps its old price until June, so leave it off the list.</p></li>
+  <li><h3>Test it on a month you know</h3><p>Run it on a month you've already checked by hand. If it misses something, or flags something that's fine, fix the rules and run it again.</p><p class="ex"><b>For example:</b> It should find the three mistakes we found in October, and nothing else.</p></li>
+ </ol>
+ <p class="extra"><b>Then run it every month.</b> It hands you a list and shows where each answer came from. You make the changes in your own systems.</p>
+ <p class="go"><a class="btn" href="#starter">Make a free starter one</a><a href="#contact">Build one with me</a></p>
 </div></section>
 
 <section class="band dark" id="watch"><div class="in">
- <h2>See an agent do the job</h2>
+ <h2>Smaller ones do a single job</h2>
  <p class="intro">These five work for a pretend painting business. Pick one and watch what it does.</p>
  <div class="crew">
   <article class="agent" id="agent0" data-tab="Invoice checker" data-yes="You fix the fence invoice and send the one for the deck.">
@@ -55,7 +70,7 @@
 
 <section class="band" id="learn"><div class="in">
  <h2>I'll teach you to use it</h2>
- <p class="intro">Setting up an agent is a lot like training someone new. We'll do these four steps together, on a job you really do.</p>
+ <p class="intro">Big or small, setting up an agent is a lot like training someone new. We'll do it together, on a job you really do.</p>
  <ol class="steps">
   <li><b>First</b><h3>Give it a job description</h3><p>What it's for, what you'll give it and what you want back.</p></li>
   <li><b>Then</b><h3>Show it good work</h3><p>A few old quotes or notes teach it your wording and your layout.</p></li>
@@ -64,7 +79,7 @@
  </ol>
  <div class="plans">
   <div><h3>What you'll have at the end</h3><ul><li>An agent that works on one real job</li><li>Its instructions, in plain English you can read and change</li><li>The know-how to fix it, and to make the next one yourself</li></ul></div>
-  <div><h3>What it costs</h3><ul><li>An agent for one admin job is $500, with the teaching included</li><li>Sessions for you or your team are quoted after our chat</li><li>Some agents need a paid AI plan. I'll tell you the price before we start</li></ul></div>
+  <div><h3>What it costs</h3><ul><li>An agent for one admin job is $500, with the teaching included</li><li>One that reads several systems is a fixed price after our chat</li><li>Sessions for you or your team are quoted after our chat</li><li>Some agents need a paid AI plan. I'll tell you the price before we start</li></ul></div>
  </div>
 </div></section>
 
@@ -82,19 +97,19 @@
    <p class="soft">What you type stays on this page.</p>
   </form>
   <div class="sheet"><label for="recipe">Your agent's instructions</label>
-   <textarea id="recipe" rows="19">You are my quote writer. I run a small business in New Zealand.
+   <textarea id="recipe" rows="20">You are my systems checker. I run a small business in New Zealand.
 
-When I give you rough details about a job:
-1. Work out what the customer wants done.
-2. Write a short quote with each part of the job on its own line.
-3. List anything that's missing, like an address, a price or a start date.
+When I give you two or three lists from my systems, like customers, bookings and invoices:
+1. Match the customers across the lists. If you aren't sure two names are the same customer, ask me.
+2. Work out what each customer should have been billed, and compare it with what they were billed.
+3. List only the ones that don't match. Show the numbers, and which list each one came from.
 
 Rules:
 - Use plain, friendly words.
 - Use only what I give you. If you don't know something, ask me. Never make up a price, a name or a date.
 - Show me a draft first. I check everything before it goes to anyone.
 
-Start by asking me for my prices and one quote I was happy with.</textarea>
+Start by asking me for my lists, and any customers on a special price.</textarea>
    <p class="go" hidden><button type="button" class="btn" id="copy-recipe">Copy the instructions</button><span id="recipe-note" role="status"></span></p></div>
  </div>
  <p class="extra">A starter works when you paste things in yourself. Linking one to your email, calendar or accounting software takes more setting up, and that's where I can help. <a href="brand-kit.html">See one that makes finished quotes and videos</a></p>
@@ -109,7 +124,7 @@ Start by asking me for my prices and one quote I was happy with.</textarea>
 <p class="made">All the examples on this page are made up to show how it works.</p>
 <footer>
 <section class="band contact" id="contact"><div class="in">
- <div><h2>Which job would you give an agent?</h2>
+ <div><h2>What would you ask yours?</h2>
   <p>Tell me in one line and I'll set up a time for your free chat. If an agent isn't the answer, I'll say so.</p>
   <a class="btn" href="mailto:jarrodsingh@xtra.co.nz?subject=Free%2030-minute%20chat">Email me</a></div>
  <dl>

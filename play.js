@@ -30,31 +30,23 @@ if(hero&&!calm.matches){
 // A warm light that follows the pointer over the dark sections
 if(matchMedia('(hover:hover)').matches)$$('.dark').forEach(s=>s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();s.style.setProperty('--x',e.clientX-r.left+'px');s.style.setProperty('--y',e.clientY-r.top+'px')}));
 
-// Try it: pick a job, watch the message turn into a finished draft
-const demo=$('.eg');
-if(demo){
- const jobs=[
-  {tab:'After a visit',cap:'You say this after a visit',say:$('.say',demo).textContent,title:$('.paper h3',demo).textContent,rows:$$('.paper dl div',demo).map(d=>[...d.children].map(x=>x.textContent))},
-  {tab:'A quote',cap:'You type a few details',say:"Quote for Mrs Lee, 7 Hill Street. Lounge and hallway, two coats. She has a dog. Wants to start in March.",title:'Quote for Mrs Lee, draft',rows:[['Job','Paint lounge and hallway, two coats'],['Price','$1,700, from your price list'],['Note','Dog at the house'],['To check','No exact start date yet']]},
-  {tab:'A cross email',cap:'This email comes in',say:"Hi, this is the third time I've asked. When is someone coming to fix the gate? Moana",title:'Reply to Moana, draft',rows:[['Urgent','Yes, answer today'],['Draft',"Hi Moana, I'm sorry you've had to ask three times. I'll call you today with a day for the gate."],['For you','Pick a day, then call']]},
-  {tab:'An invoice',cap:'You share what was agreed',say:"They agreed to $95 a visit from June. The July invoice says four visits at $85.",title:'July invoice, checked',rows:[['Agreed','$95 a visit'],['Invoiced','$85 a visit'],['Short by','$40 for the month'],['For you','Decide whether to bill it']]}];
- const caps=$$('.cap',demo),say=$('.say',demo),paper=$('.paper',demo),dl=$('dl',paper),tabs=el('div',{className:'tabs'}),again=el('button',{type:'button',className:'again',textContent:'Play it again'});
- tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Choose a job to try');
- const head=el('div',{className:'try-it'},el('h3',{textContent:'Try it: pick a job'}),tabs);demo.before(head);
- const beam=el('i',{className:'beam'});beam.setAttribute('aria-hidden','true');demo.append(beam);$('small',demo).append(' ',again);
- let turn=0,now=0;
- const fill=j=>{caps[0].textContent=j.cap;say.replaceChildren(j.say);$('h3',paper).textContent=j.title;dl.replaceChildren(...j.rows.map(([a,b])=>el('div',{},el('dt',{textContent:a}),el('dd',{textContent:b}))))};
- const play=async(i,move=true)=>{const me=++turn;now=i;const j=jobs[i];[...tabs.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));fill(j);demo.classList.remove('wait','send');
-  if(!move||calm.matches)return;
-  demo.classList.add('wait');const a=el('span'),z=el('span',{className:'rest',textContent:j.say});say.replaceChildren(a,z);
-  const t0=performance.now(),long=Math.min(2200,j.say.length*16);
-  for(;;){await new Promise(requestAnimationFrame);if(me!==turn)return;const n=Math.min(j.say.length,Math.ceil((performance.now()-t0)/long*j.say.length));a.textContent=j.say.slice(0,n);z.textContent=j.say.slice(n);if(n===j.say.length)break}
-  demo.classList.add('send');await wait(480);if(me===turn)demo.classList.remove('wait')};
- jobs.forEach((j,i)=>{const b=el('button',{type:'button',textContent:j.tab});b.onclick=()=>play(i);tabs.append(b)});again.onclick=()=>play(now);
- // keep the space steady so nothing jumps between examples
- const steady=()=>{say.style.minHeight=paper.style.minHeight='';let a=0,b=0;const keep=now;++turn;demo.classList.remove('wait','send');for(const j of jobs){fill(j);a=Math.max(a,say.offsetHeight);b=Math.max(b,paper.offsetHeight)}fill(jobs[keep]);say.style.minHeight=a+'px';paper.style.minHeight=b+'px'};
- play(0,false);let wide=0;const fit=()=>{if(demo.clientWidth!==wide){wide=demo.clientWidth;steady()}};document.fonts.ready.then(()=>{wide=0;fit()});addEventListener('resize',fit);
- const first=new IntersectionObserver(([e])=>{if(e.isIntersecting){first.disconnect();if(turn<4&&now===0)play(0)}},{threshold:.7});document.fonts.ready.then(()=>first.observe(demo));
+// Sample check: compare three made-up systems, live
+const cross=$('.cross');
+if(cross){
+ const trs=$$('tbody tr',cross),list=$('.paper dl',cross),head=$('.paper h3',cross),sum=$('.sumup',cross),money=n=>'$'+n.toLocaleString('en-NZ',{maximumFractionDigits:2,minimumFractionDigits:n%1?2:0});
+ trs.forEach(tr=>$$('td',tr).forEach(td=>{const i=el('input',{type:'number',min:0,max:99999,step:'any',inputMode:'decimal',value:td.textContent});i.defaultValue=td.textContent;i.setAttribute('aria-label',$('th',tr).textContent+', '+td.dataset.l.toLowerCase());td.replaceChildren(i)}));
+ $('.paper',cross).setAttribute('role','status');$('.try',cross).hidden=false;
+ const check=()=>{let owed=0,back=0;const found=[];
+  trs.forEach(tr=>{const name=$('th',tr).textContent,box=$$('input',tr),[p,v,b]=box.map(i=>i.valueAsNumber);let say=null;
+   if(box.some(i=>!i.validity.valid||i.value===''))say=['Can\'t tell.',' One of the numbers is missing or looks wrong'];
+   else{const due=Math.round(p*v*100)/100,gap=Math.round((due-b)*100)/100,sum=`${v} visit${v===1?'':'s'} at ${money(p)} is ${money(due)}`;
+    if(gap>0){owed+=gap;say=b?[money(gap)+' short.',` ${sum}, and you billed ${money(b)}`]:['Never billed.',' '+sum]}
+    if(gap<0){back-=gap;say=[money(-gap)+' too much.',` ${sum}, and you billed ${money(b)}`]}}
+   tr.classList.toggle('off',!!say);if(say)found.push(el('div',{},el('dt',{textContent:name}),el('dd',{},el('b',{textContent:say[0]}),say[1])))});
+  head.textContent=found.length?`${found.length} of ${trs.length} need${found.length===1?'s':''} a look`:'Everything matches';list.replaceChildren(...found);
+  sum.textContent=[owed&&`${money(owed)} still to bill.`,back&&`${money(back)} to give back.`].filter(Boolean).join(' ')||(found.length?'Fill in the gaps to finish the check.':'Nothing to fix this month.')};
+ let t=0;cross.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(check,250)});
+ $('.try button',cross).onclick=()=>{$$('input',cross).forEach(i=>i.value=i.defaultValue);check()};check();
 }
 
 // Watch an agent work: it ticks off its steps, then hands the result back
@@ -79,6 +71,7 @@ if(crew){
 const recipe=$('#recipe');
 if(recipe){
  const kinds=[
+  ['Check my systems against each other','systems checker','two or three lists from my systems, like customers, bookings and invoices',["Match the customers across the lists. If you aren't sure two names are the same customer, ask me.","Work out what each customer should have been billed, and compare it with what they were billed.","List only the ones that don't match. Show the numbers, and which list each one came from."],'my lists, and any customers on a special price'],
   ['Write quotes','quote writer','rough details about a job',['Work out what the customer wants done.','Write a short quote with each part of the job on its own line.',"List anything that's missing, like an address, a price or a start date."],'my prices and one quote I was happy with'],
   ['Tidy up visit notes','visit writer','a messy note or voice message about a customer visit',['Fix the spelling without changing what I meant.','Sort it into what they want, any problems and what I promised.','List each thing I need to do, with a day beside it.'],'my last visit'],
   ['Sort my emails','inbox sorter','emails I have pasted in',['Tell me which ones need an answer today, which can wait and which I can ignore.','Say what each person wants in one line.','Draft a short reply to the urgent ones.'],'a few emails, and a reply I wrote that sounds like me'],
