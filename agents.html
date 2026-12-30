@@ -3,27 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI agents for small businesses, Jarrod Singh</title>
+<title>How I build an AI agent, Jarrod Singh</title>
 <meta name="description" content="What AI agents can do for a small business in New Zealand, samples to try, and a free starter agent you can copy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1f8daf">
-<script src="play.js?v=1f8daf" defer></script>
+<link rel="stylesheet" href="style.css?v=8fce0a">
+<script src="play.js?v=8fce0a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top"><div class="in"><b><a href="index.html" style="text-decoration:none">Jarrod Singh</a></b>
- <nav><a href="how-i-help.html">How I help</a><a href="index.html#jobs">Admin</a><a href="index.html#make">Design and video</a><a href="index.html#cost">Prices</a><a class="keep" aria-current="page" href="agents.html">AI agents</a><a class="keep" href="no-rush.html">New to AI?</a><a href="index.html#me">About</a><a class="btn" href="#contact">Contact</a></nav></div></header>
+ <nav><a href="index.html#me">About</a><a class="keep" href="index.html#what">What I do</a><a class="keep" href="index.html#cost">Prices</a><a aria-current="page" href="agents.html">How I build agents</a><a href="design.html">Design and social</a><a href="no-rush.html">New to AI?</a><a class="btn" href="#contact">Contact</a></nav></div></header>
 <main id="main">
 <section class="band lead dusk"><div class="in">
- <h1>AI agents that read between your systems</h1>
- <p class="intro">An agent is AI that does a few steps of a job for you. The most useful ones read two or three of your systems at once and tell you what doesn't add up. Here's how they're made.</p>
+ <h1>How I build an AI agent</h1>
+ <p class="intro">An agent is an AI app like Claude, set up to do one job in your business. Try one here, see the six steps I follow, then make a simple one yourself.</p>
+</div></section>
+
+<section class="band dark" id="try"><div class="in">
+ <h2>Try one: who got billed wrong?</h2>
+ <p class="intro">A cleaning business keeps its prices in a customer list, its visits in a booking app and its billing in the invoices. The mistakes only show up when you read all three together.</p>
+ <div class="cross">
+  <div><table><caption class="soft">November, side by side</caption><thead><tr><th scope="col">Customer</th><th scope="col"><b>Customer list</b>Price a visit</th><th scope="col"><b>Booking app</b>Visits done</th><th scope="col"><b>Invoices</b>Billed</th></tr></thead><tbody><tr><th scope="row">Rata Motel</th><td data-l="Agreed price" data-m>120</td><td data-l="Visits done">4</td><td data-l="Billed" data-m>480</td></tr><tr><th scope="row">Kowhai Apartments</th><td data-l="Agreed price" data-m>155</td><td data-l="Visits done">4</td><td data-l="Billed" data-m>580</td></tr><tr><th scope="row">Seaview Gym</th><td data-l="Agreed price" data-m>145</td><td data-l="Visits done">2</td><td data-l="Billed" data-m>290</td></tr><tr><th scope="row">Miller Street Flats</th><td data-l="Agreed price" data-m>150</td><td data-l="Visits done">1</td><td data-l="Billed" data-m>0</td></tr><tr><th scope="row">Harbour Swim School</th><td data-l="Agreed price" data-m>135</td><td data-l="Visits done">3</td><td data-l="Billed" data-m>540</td></tr></tbody></table>
+   <p class="try soft" hidden>Change any number and the list updates. <button type="button">Put it back</button></p></div>
+  <div class="paper"><h3>3 of 5 need a look</h3><dl><div><dt>Kowhai Apartments</dt><dd><b>$40 short.</b> 4 visits at $155 is $620, and you billed $580</dd></div><div><dt>Miller Street Flats</dt><dd><b>Never billed.</b> 1 visit at $150 is $150</dd></div><div><dt>Harbour Swim School</dt><dd><b>$135 too much.</b> 3 visits at $135 is $405, and you billed $540</dd></div></dl><p class="sumup">$190 still to bill. $135 to give back.</p></div>
+ </div>
+ <p class="extra"><b>What a real one adds:</b> this sample only does the sums. One set up for you reads your own systems, and the emails that explain why a price changed. It hands you a list, and you decide what to fix.</p>
+ <p class="soft small">The business and its numbers are made up.</p>
 </div></section>
 
 <section class="band" id="build"><div class="in">
  <h2>How to build one</h2>
- <p class="intro">These are the steps I follow. The example is a cleaning business that wants its billing checked, the same one as in <a href="index.html#what">the sample check</a>.</p>
+ <p class="intro">These are the steps I follow. The example is a cleaning business that wants its billing checked, the same one as <a href="#try">above</a>.</p>
  <ol class="build">
   <li><h3>Pick one question</h3><p>Write down what you'd check every month if you had the time.</p><p class="ex"><b>For example:</b> Did everyone we cleaned for in November get billed the right amount?</p></li>
   <li><h3>List where the answer lives</h3><p>Each system holds one piece. Decide which one you trust for what.</p><p class="ex"><b>For example:</b> Prices come from the customer list, visits from the booking app, and amounts from the invoices.</p></li>
@@ -134,7 +146,7 @@ Start by asking me for my lists, and any customers on a special price.</textarea
  </dl>
 </div></section>
 <div class="end"><div class="in"><span>© 2026 Jarrod Singh</span>
- <nav aria-label="Footer"><a href="index.html">Home</a><a href="how-i-help.html">How I help</a><a href="agents.html">AI agents</a><a href="brand-kit.html">Your brand kit</a><a href="no-rush.html">New to AI?</a><a href="quote-helper.html">Practice quote helper</a><a href="index.html#cost">Prices</a></nav></div></div>
+ <nav aria-label="Footer"><a href="index.html">Home</a><a href="how-i-help.html">Everything I can help with</a><a href="agents.html">How I build agents</a><a href="brand-kit.html">Your brand kit</a><a href="design.html">Design and social</a><a href="quote-helper.html">Practice quote helper</a><a href="no-rush.html">New to AI?</a></nav></div></div>
 </footer>
 </body>
 </html>
