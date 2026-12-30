@@ -57,6 +57,43 @@ if(demo){
  const first=new IntersectionObserver(([e])=>{if(e.isIntersecting){first.disconnect();if(turn<4&&now===0)play(0)}},{threshold:.7});document.fonts.ready.then(()=>first.observe(demo));
 }
 
+// Watch an agent work: it ticks off its steps, then hands the result back
+const crew=$('.crew');
+if(crew){
+ const all=$$('.agent',crew),tabs=el('div',{className:'tabs'});tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Choose an agent');let turn=0,now=0;
+ const show=k=>{all.forEach((x,i)=>x.hidden=i!==k);[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
+ const play=async k=>{const me=++turn,a=all[k],steps=$$('.does li',a);now=k;show(k);all.forEach(x=>{x.classList.remove('busy');$('.yes p',x).textContent='Nothing is sent or saved until you say yes.'});steps.forEach(x=>x.classList.remove('done','now'));
+  if(calm.matches)return;
+  a.classList.add('busy');await wait(350);
+  for(const x of steps){if(me!==turn)return;x.classList.add('now');await wait(650);if(me!==turn)return;x.classList.remove('now');x.classList.add('done')}
+  await wait(200);if(me===turn)a.classList.remove('busy')};
+ all.forEach((a,i)=>{const yes=el('button',{type:'button',className:'btn',textContent:'Looks right'}),said=el('p');said.setAttribute('role','status');yes.onclick=()=>{said.textContent=a.dataset.yes};$('.paper',a).append(el('div',{className:'yes'},yes,said));
+  const b=el('button',{type:'button',textContent:a.dataset.tab});b.setAttribute('aria-controls',a.id);b.onclick=()=>play(i);tabs.append(b)});
+ crew.before(tabs);tabs.style.marginTop='30px';
+ const steady=()=>{crew.style.minHeight='';let h=0;all.forEach((x,i)=>{show(i);h=Math.max(h,crew.offsetHeight)});show(now);crew.style.minHeight=h+'px'};
+ show(0);$$('.yes p',crew).forEach(p=>p.textContent='Nothing is sent or saved until you say yes.');let wide=0;const fit=()=>{if(crew.clientWidth!==wide){wide=crew.clientWidth;steady()}};document.fonts.ready.then(()=>{wide=0;fit()});addEventListener('resize',fit);
+ const first=new IntersectionObserver(([e])=>{if(e.isIntersecting){first.disconnect();if(!turn)play(0)}},{threshold:.4});document.fonts.ready.then(()=>first.observe(crew));
+}
+
+// Write a starter agent from a few answers
+const recipe=$('#recipe');
+if(recipe){
+ const kinds=[
+  ['Write quotes','quote writer','rough details about a job',['Work out what the customer wants done.','Write a short quote with each part of the job on its own line.',"List anything that's missing, like an address, a price or a start date."],'my prices and one quote I was happy with'],
+  ['Tidy up visit notes','visit writer','a messy note or voice message about a customer visit',['Fix the spelling without changing what I meant.','Sort it into what they want, any problems and what I promised.','List each thing I need to do, with a day beside it.'],'my last visit'],
+  ['Sort my emails','inbox sorter','emails I have pasted in',['Tell me which ones need an answer today, which can wait and which I can ignore.','Say what each person wants in one line.','Draft a short reply to the urgent ones.'],'a few emails, and a reply I wrote that sounds like me'],
+  ['Check invoices','invoice checker','what customers agreed to pay and what I invoiced',['Match each job to its invoice.','Show the agreed amount, the invoiced amount and the difference in a table.','List anything I have not invoiced, and add up what is missing.'],'my list of agreed prices and my list of invoices'],
+  ['Answer my team\'s questions','business helper','a question from someone in my team',['Look for the answer in the prices and how-tos I have given you.','Answer in a sentence or two, and say where you found it.',"If it isn't there, say so and tell them to ask me."],'my prices and how I like things done']];
+ const which=$('#which'),trade=$('#trade'),always=$('#always'),note=$('#recipe-note'),form=$('.asks');
+ kinds.forEach(([t],i)=>which.append(el('option',{value:i,textContent:t})));form.hidden=false;$('.maker .go').hidden=false;form.addEventListener('submit',e=>e.preventDefault());
+ const grow=()=>{recipe.style.height='auto';recipe.style.height=recipe.scrollHeight+4+'px'};addEventListener('resize',grow);document.fonts.ready.then(grow);recipe.addEventListener('input',grow);
+ const make=()=>{const [,name,given,steps,start]=kinds[+which.value||0],biz=trade.value.trim().replace(/[.]+$/,'').replace(/^(i run|we run|i have|i own)\s+/i,'').replace(/^[A-Z](?=[a-z])/,m=>m.toLowerCase()),also=always.value.trim().replace(/[.]+$/,'');
+  const kind=!biz?'a small business':/^(a|an|the|my|our|two|three)\s/i.test(biz)?biz.replace(/^(A|An|The|My|Our)\s/,m=>m.toLowerCase()):(/(business|company|shop|salon|cafe|café|studio|practice|firm|service|agency|clinic|gym)$/i.test(biz)?(/^[aeiou]/i.test(biz)?'an ':'a ')+biz:'a small business: '+biz);
+  recipe.value=`You are my ${name}. I run ${kind}${/new zealand|\bnz\b/i.test(biz)?'':(kind.includes(':')?', in':' in')+' New Zealand'}.\n\nWhen I give you ${given}:\n${steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nRules:\n- Use plain, friendly words.\n- Use only what I give you. If you don't know something, ask me. Never make up a price, a name or a date.\n- Show me a draft first. I check everything before it goes to anyone.${also?`\n- Always do this: ${also}.`:''}\n\nStart by asking me for ${start}.`;note.textContent='';grow()};
+ [which,trade,always].forEach(x=>x.addEventListener('input',make));make();
+ $('#copy-recipe').onclick=async()=>{try{await navigator.clipboard.writeText(recipe.value);note.textContent='Copied. Paste it into your AI app.'}catch{recipe.focus();recipe.select();note.textContent='Select the text and copy it.'}};
+}
+
 // Sample posts: swap between them without the page jumping
 const sampler=$('.sampler');
 if(sampler){
